@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Salary Prediction AI</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💰 Salary Predictor</h1>
+            <p>AI-powered salary prediction based on your experience and scores</p>
+            
+            <!-- Owner Badge -->
+            <div class="owner-badge">
+                <span class="crown">👑</span>
+                <span>Fitsum Belay</span>
+                <span class="id">ID: 1406077</span>
+            </div>
+        </div>
+        
+        <!-- Prediction Form -->
+        <form id="predictionForm">
+            <!-- Experience -->
+            <div class="form-group">
+                <label>
+                    <i>📅</i> Years of Experience 
+                    <span class="hint">(0 - 34 years)</span>
+                </label>
+                <input type="range" 
+                       id="experience" 
+                       name="experience" 
+                       min="0" 
+                       max="34" 
+                       step="0.5" 
+                       value="5">
+                <div class="range-labels">
+                    <span>0 years</span>
+                    <span id="experienceDisplay">5 years</span>
+                    <span>34 years</span>
+                </div>
+                <div id="experienceError" class="error-message">
+                    ⚠️ Experience must be between 0 and 34 years
+                </div>
+            </div>
+            
+            <!-- Test Score -->
+            <div class="form-group">
+                <label>
+                    <i>📝</i> Test Score 
+                    <span class="hint">(1 - 10)</span>
+                </label>
+                <input type="number" 
+                       id="test_score" 
+                       name="test_score" 
+                       min="1" 
+                       max="10" 
+                       step="0.5"
+                       value="7"
+                       placeholder="Enter score (1-10)">
+                <div id="testError" class="error-message">
+                    ⚠️ Test score must be between 1 and 10
+                </div>
+            </div>
+            
+            <!-- Interview Score -->
+            <div class="form-group">
+                <label>
+                    <i>🗣️</i> Interview Score 
+                    <span class="hint">(1 - 10)</span>
+                </label>
+                <input type="number" 
+                       id="interview_score" 
+                       name="interview_score" 
+                       min="1" 
+                       max="10" 
+                       step="0.5"
+                       value="8"
+                       placeholder="Enter score (1-10)">
+                <div id="interviewError" class="error-message">
+                    ⚠️ Interview score must be between 1 and 10
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-predict" id="predictBtn">
+                 Predict Salary
+            </button>
+        </form>
+        
+        <!-- Result Container -->
+        <div id="result" class="result"></div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            Built with ❤️ by 
+            <span class="owner">
+                Fitsum Belay <span>| ID: 1406077</span>
+            </span>
+            <br>
+            <span style="font-size: 0.7rem; color: #475569;">© 2023 All Rights Reserved</span>
+        </div>
+    </div>
+    
+    <!-- External JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

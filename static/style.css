@@ -1,0 +1,362 @@
+/* ========================================
+   Global Reset & Base Styles
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ========================================
+   Container / Card
+   ======================================== */
+.container {
+    max-width: 650px;
+    width: 100%;
+    background: #1e293b;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #334155;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #94a3b8;
+    font-size: 1rem;
+}
+
+/* ========================================
+   Owner Badge
+   ======================================== */
+.owner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    padding: 10px 25px;
+    border-radius: 50px;
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 5px 20px rgba(79, 70, 229, 0.3);
+}
+
+.owner-badge .crown {
+    font-size: 1.2rem;
+}
+
+.owner-badge .id {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+/* ========================================
+   Form Groups
+   ======================================== */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.form-group label i {
+    margin-right: 8px;
+}
+
+.form-group .hint {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: normal;
+    margin-left: 8px;
+}
+
+/* ========================================
+   Range Slider
+   ======================================== */
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #4f46e5;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #7c3aed;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #4f46e5;
+    cursor: pointer;
+    border: none;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+.value-display {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #4f46e5;
+    margin: 10px 0;
+}
+
+/* ========================================
+   Number Inputs
+   ======================================== */
+input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    background: #0f172a;
+    border: 2px solid #334155;
+    color: #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+input[type="number"].error {
+    border-color: #ef4444;
+}
+
+input[type="number"].success {
+    border-color: #10b981;
+}
+
+/* ========================================
+   Error Messages
+   ======================================== */
+.error-message {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* ========================================
+   Predict Button
+   ======================================== */
+.btn-predict {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.btn-predict:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+}
+
+.btn-predict:active {
+    transform: translateY(0);
+}
+
+.btn-predict:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   Result Box
+   ======================================== */
+.result {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    display: none;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result.success {
+    display: block;
+    background: linear-gradient(135deg, #064e3b, #065f46);
+    border: 1px solid #10b981;
+}
+
+.result.error {
+    display: block;
+    background: linear-gradient(135deg, #7f1d1d, #991b1b);
+    border: 1px solid #ef4444;
+}
+
+.result .salary {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #34d399;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.result .details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.result .detail-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result .detail-item .label {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+.result .detail-item .value {
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+.result .rating {
+    text-align: center;
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 0.8rem;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+}
+
+.footer .owner {
+    color: #4f46e5;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.footer .owner span {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+/* 
+   Responsive Design
+    */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .result .details {
+        grid-template-columns: 1fr;
+    }
+
+    .result .salary {
+        font-size: 2rem;
+    }
+
+    .owner-badge {
+        font-size: 0.8rem;
+        padding: 8px 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
