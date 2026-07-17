@@ -48,6 +48,7 @@ pip install -r requirements.txt
 
 # Run the application
 python app.py
+
 📊 How It Works
 Input Parameters
 Parameter	        Range	                Description
